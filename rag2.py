@@ -10,10 +10,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_community.vectorstores import FAISS
 
-# Load API Key
-with open("config.json", "r") as f:
-    config = json.load(f)
-api_key = config["OUR_API_KEY"]
+api_key = st.secrets["GEMINI_API_KEY"]
 
 # Cache the vector store generation so it doesn't re-embed on every button click
 @st.cache_resource(show_spinner=False)
